@@ -2,7 +2,7 @@
 
 A Windows focus timer, app/browser distraction blocker, and study planner packaged into a single executable (`StudyGuard.exe`) with two modes—**Desktop** and **Lite**—sharing one local session history.
 
-> **Private repository:** Access to source, issues, and the [`v1.0` release](../../releases/tag/v1.0) is restricted to authorized collaborators. Full design and source reference documentation lives in [StudyGuard.md](StudyGuard.md).
+> **Private repository:** Access to source, issues, and the [`v1.0` release](https://github.com/advikrohella9-bit/StudyGuard/releases/tag/v1.0) is restricted to authorized collaborators. Full design and source reference documentation lives in [StudyGuard.md](StudyGuard.md).
 
 ---
 
@@ -118,7 +118,7 @@ All user state stays local under `%APPDATA%\StudyGuard\`:
 
 ## Getting the v1.0 Release
 
-1. Open this repository's [**Releases (`v1.0`)**](../../releases/tag/v1.0) page (requires repository access).
+1. Open this repository's [**Releases (`v1.0`)**](https://github.com/advikrohella9-bit/StudyGuard/releases/tag/v1.0) page (requires repository access).
 2. Download `StudyGuard.exe` and place it in a folder such as `C:\Study\StudyGuard.exe`.
 3. *(Optional)* Verify the SHA-256 checksum matches the `v1.0` release asset (`3AD2FB1E48E212336ADA28D3E5FB0477000E43EE649E0CDC63BCCA0F396325E4`):
    ```powershell
