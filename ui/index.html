@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyGuard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="plus.css"></head>
+<body>
+  <div id="scene" aria-hidden="true"><div id="fireflies"></div></div>
+  <div id="workspace">
+  <nav class="dock" aria-label="StudyGuard">
+    <button class="nav-pill active" data-tab="focus" aria-label="Focus" aria-current="page"><span>Focus</span></button>
+    <button class="nav-pill" data-tab="apps" aria-label="App blocker"><span>App blocker</span></button>
+    <button class="nav-pill" data-tab="plan" aria-label="Planner"><span>Planner</span></button>
+    <button class="nav-pill" data-tab="stats" aria-label="Insights"><span>Insights</span></button>
+    <button class="nav-pill" data-tab="mix" aria-label="Soundscapes"><span>Soundscapes</span></button>
+    <button class="nav-pill" data-tab="look" aria-label="Appearance"><span>Appearance</span></button>
+    <button class="nav-pill" data-tab="firefox" aria-label="Settings"><span>Settings</span></button>
+  </nav>
+  <span id="statusPill"></span>
+  <main>
+    <section class="view active" id="view-focus">
+      <div class="hero">
+        <button id="ringSub" title="Configure the next session">Focus timer</button>
+        <div id="focusAim" hidden></div>
+        <div id="countdownText">45:00</div>
+        <div class="presets">
+          <button class="preset-chip" data-mins="25">25 min</button>
+          <button class="preset-chip active" data-mins="45">45 min</button>
+          <button class="preset-chip" data-mins="60">60 min</button>
+          <button class="preset-chip" data-mins="90">90 min</button>
+          <label class="custom"><input aria-label="Custom minutes" type="number" id="minutesInput" min="1" max="480" value="45"> min</label>
+        </div>
+        <button class="btn-primary" id="startTimerBtn">Start focus</button>
+        <div class="sessionActions">
+          <button id="stopTimerBtn" hidden>End session</button>
+          <button id="extend" hidden>+5 min</button><button id="showClock" hidden>Timer only</button>
+        </div>
+        <form id="quickParkForm" class="focus-bar" hidden>
+          <input id="quickParkInput" maxlength="250" autocomplete="off" placeholder="Park a distraction (Ctrl + N)..." aria-label="Park a distraction">
+          <button type="submit" class="sm">Park</button>
+          <button type="button" id="parkCountBtn" class="sm btn-ghost" hidden></button>
+        </form>
+        <div id="resumeStepCard" class="focus-strip" hidden>
+          <div class="focus-strip-text">
+            <span class="eyebrow" id="resumeStepMeta">Next step</span>
+            <span id="resumeStepText"></span>
+          </div>
+          <div class="focus-strip-actions">
+            <button type="button" id="resumeStepBtn" class="btn-primary sm">Resume</button>
+            <button type="button" id="dismissStepBtn" class="sm btn-ghost" aria-label="Dismiss next step">×</button>
+          </div>
+        </div>
+        <form id="reflectCard" class="tech-card reflect-card" hidden>
+          <div class="card-head">
+            <div>
+              <span class="eyebrow">Session complete</span>
+              <h2 id="reflectTitle">Optional reflection</h2>
+            </div>
+            <button type="button" id="reflectDismiss" class="btn-ghost sm">Skip</button>
+          </div>
+          <div class="pair">
+            <label>What I learned<input id="reflectLearned" maxlength="500" autocomplete="off" placeholder="Key takeaway or concept"></label>
+            <label>Next step<input id="reflectNext" maxlength="200" autocomplete="off" placeholder="Where to pick up next time"></label>
+          </div>
+          <div class="strip">
+            <button type="submit" class="btn-primary sm">Save reflection</button>
+          </div>
+        </form>
+        <div id="friend" hidden></div><div id="progress"></div>
+      </div>
+    </section>
+    <!-- TAB 3: APP BLOCKER -->
+    <section class="view" id="view-apps"><h1>App blocker</h1><details class="extra"><summary>Focus rules &amp; gaming time <span id="wallet"></span></summary>
+<div class="pair"><div class="stack-card">
+<label class="check"><input id="strict" type="checkbox">Strict mode with emergency exit</label>
+<label class="check"><input id="delay" type="checkbox">Allow a 5-minute app pass after 30 seconds</label>
+<button id="pass">Request app pass</button>
+<label class="check"><input id="studyYT" type="checkbox">Hide YouTube feeds, Shorts and comments</label>
+<label class="check"><input id="webQuiet" type="checkbox">Quiet website notifications in Chrome and Edge</label><label>Blocked sites in Balanced, Deep and Exam<input id="deny" placeholder="reddit.com, instagram.com"></label>
+<small>Requires the browser extension in Settings. Deep also requires allowed sites and channels. Strict locks list removals and disables passes.</small>
+</div><div class="stack-card">
+<label>Games to restrict, even outside sessions<input id="games" placeholder="VALORANT.exe, RobloxPlayerBeta.exe"></label>
+<button id="chooseGames">Pick game executables</button><input type="file" hidden multiple accept=".exe" id="gameFiles">
+<label class="check"><input id="scheduled" type="checkbox">Close games every day between</label>
+<div class="pair"><input id="fromTime" aria-label="From" type="time" value="09:00"><input id="untilTime" aria-label="Until" type="time" value="17:00"></div>
+<label class="check"><input id="earn" type="checkbox">Require 60 min of study per 15 min of play</label>
+<button id="redeem">Spend 15 minutes</button>
+<small>Play credit runs continuously once spent. Scheduled restrictions take priority. Keep StudyGuard running.</small>
+</div></div><button class="btn-primary" id="saveRules">Save restrictions</button></details>
+      <div class="tech-card strip mb-16">
+        <label for="profile">Blocklist</label><select id="profile"></select>
+        <input type="text" placeholder="New list name" maxlength="32" id="newProfile"><button id="addProfile">Create list</button>
+      </div>
+      <div class="bento-split">
+        <div class="tech-card stack-card">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow">App library</span>
+              <h2>Choose apps</h2>
+            </div>
+            <button class="btn-ghost sm" id="refreshAppsBtn">Refresh</button>
+          </div>
+          <input type="text" id="appSearchInput" placeholder="Search apps (e.g. Discord, Steam, Chrome)..." />
+          <div class="inline-add"><button id="browse">Browse .exe</button><input hidden id="picker" type="file" accept=".exe" multiple><button id="running" aria-pressed="false">Running only</button></div>
+          <small id="scan"></small><div class="app-grid" id="runningAppsList"></div>
+        </div>
+
+        <div class="tech-card stack-card">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow">During focus</span>
+              <h2>Blocked apps <span id="total"></span></h2>
+            </div>
+            <button class="btn-ghost danger sm" id="closeBlockedNowBtn">Close now</button>
+          </div>
+          <div class="inline-add">
+            <input type="text" id="customExeInput" placeholder="Enter an .exe name or path" />
+            <button class="btn-primary sm" id="addCustomExeBtn">Block</button>
+          </div>
+          <small>Light mode gives reminders. Other modes close these apps during focus. Save work first. Switching lists takes effect immediately.</small>
+          <div class="item-list" id="blockedAppsList"></div>
+        </div>
+      </div>
+        <div class="tech-card activity">
+          <div class="card-head"><h2>Activity <span id="slackCount"></span></h2><button id="testRingBtn">Test alarm</button></div>
+          <div id="slackLogList"></div>
+        </div>
+    </section>
+
+    <section class="view tool" id="view-plan">
+      <h1>Planner</h1><details class="extra"><summary>Study coach &amp; exam timetable <span id="nextTip"></span></summary>
+<div class="pair"><div class="stack-card"><h2 id="coachSubject">Subject</h2>
+<div class="pair"><label>Confidence (1-5)<input id="confidence" type="number" min="1" max="5"></label><label>Latest score (%)<input type="number" min="0" max="100" id="mark"></label></div>
+<button id="assess">Save assessment</button><div id="advice"></div>
+<label>Daily availability<input id="available" type="time" value="16:00"></label>
+<div class="pair"><label>Until<input id="finishAt" type="time" value="19:00"></label><label>Rest day<select id="offDay"><option value="-1">None</option><option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option></select></label></div>
+</div><div class="stack-card"><h2>Exam survival</h2><small>Add exams to your agenda first. Preview a week of revision based on deadlines, scores and confidence. Each block includes a 10-minute gap.</small>
+<button id="generate">Preview timetable</button><div class="scrollExtra" id="previewPlan"></div><button id="commit" hidden>Add reminders and update daily targets</button></div></div></details>
+<details class="extra"><summary>Subject workspace &amp; parked thoughts</summary>
+<div class="pair"><div class="stack-card"><h2 id="workTitle"></h2><div id="paths"></div>
+<div class="strip"><button data-native="pdf">Add PDF</button><button data-native="folder">Folder</button><button id="addLink">Website</button></div>
+<div class="strip"><button data-native="open">Open all</button><button data-native="clear">Forget paths</button></div>
+<label class="check"><input type="checkbox" id="restoreWork">Open these resources at session start</label>
+</div><div class="stack-card"><h2>Distraction parking</h2><small>Ctrl + N captures a distraction without interrupting the timer.</small><form id="parkPlanForm" class="inline-add"><input id="parkPlanInput" maxlength="250" autocomplete="off" placeholder="Park a thought for later..."><button type="submit" class="sm">Park</button></form><div id="thoughts"></div><details id="resolvedWrap" hidden><summary id="resolvedSummary">Resolved (0)</summary><div id="resolvedThoughts"></div></details></div></div></details>
+<details class="extra"><summary>Focus rooms &amp; private challenges</summary><div class="pair"><div class="stack-card">
+<h2>Shared start</h2><small>Pick a date and duration below in Add to calendar and Next session. Share this code privately. Each person joins before the start with their own settings. No account required.</small>
+<button id="makeRoom">Create invitation</button><input id="invite" placeholder="Paste room code"><button id="join">Join timed session</button>
+</div><div class="stack-card"><h2>Weekly challenge</h2><label>Target minutes<input type="number" min="1" max="10080" id="challengeGoal" value="300"></label>
+<button id="makeChallenge">Create or share progress</button><input id="inviteGoal" placeholder="Paste challenge code"><button id="compare">Compare progress</button><div id="versus"></div></div></div></details>
+      <div class="bento-split">
+        <form class="tech-card stack-card" id="preferences">
+          <div class="card-head"><h2>Next session</h2><button class="btn-primary">Use on Focus</button></div>
+          <label>Intention<input id="intent" maxlength="160" placeholder="What will you finish?"></label><label>Subject<select id="subject"></select></label>
+          <div class="pair"><label>Mode<select id="mode"><option>Light</option><option>Balanced</option><option selected>Deep</option><option>Exam</option></select></label>
+          <label>Clock<select id="clockType"><option>Countdown</option><option>Stopwatch</option></select></label></div>
+          <small id="modeHint"></small>
+          <div class="pair"><label id="durationLabel">Minutes<input id="duration" type="number" min="1" max="480" value="45" required></label>
+          <label id="idleLabel">Idle pause<select id="idle"><option value="0">Off</option><option value="5">After 5 min</option><option value="10">After 10 min</option><option value="20">After 20 min</option></select></label></div>
+          <div id="cycles" class="pair trio">
+            <label>Rounds<input type="number" id="rounds" min="1" max="12" value="1" required></label>
+            <label>Break (min)<input type="number" id="rest" min="1" max="60" value="5" required></label>
+            <label>Every fourth<input type="number" id="long" min="1" max="90" value="15" required></label>
+          </div>
+          <div class="pair" id="examFields" hidden>
+            <label>Paper<input id="paper" maxlength="70" placeholder="9702/42"></label>
+            <label>Reading (min)<input type="number" id="reading" min="0" max="60" value="5" required></label>
+          </div>
+          <small id="planHint"></small>
+        </form>
+        <div class="stack-card">
+          <form class="tech-card stack-card" id="schedule">
+            <h2>Add to calendar</h2>
+            <div class="pair"><label>Event<select id="kind"><option>Session</option><option>Exam</option><option>Revision</option></select></label>
+            <label>Local time<input id="when" type="datetime-local" required></label></div>
+            <input id="planName" maxlength="70" placeholder="Name your study block" aria-label="Event name">
+            <label class="check" id="automatic"><input id="auto" type="checkbox">Start automatically, using the active blocklist</label>
+            <label class="check" id="spaced" hidden><input id="repeat" type="checkbox">Also review after 1, 3 and 7 days</label>
+            <small>Uses the subject and options on the left. Keep StudyGuard open or in the tray. Automatic sessions may close listed apps.</small>
+            <button>Add event</button>
+          </form>
+          <div class="tech-card"><h2>Agenda</h2><div id="agenda"></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="view tool" id="view-stats"><h1>Insights</h1><details class="extra"><summary>Ghost mode &amp; daily budget <span id="pace"></span></summary>
+<div id="budget"></div><div id="ghost"></div><small id="restTip"></small></details>
+<details class="extra"><summary>Time machine &amp; monthly Wrapped</summary>
+<div class="pair"><div class="stack-card"><label>Explore a day<input type="date" id="past"></label><div id="byDay"></div></div><div class="stack-card"><label>StudyGuard Wrapped<input type="month" id="month"></label><div id="wrapped"></div></div></div></details>
+      <div class="bento-split">
+        <div class="tech-card stack-card"><div class="card-head"><h2>Today</h2><span id="streak"></span></div><div id="today"></div><div id="week"></div><small id="weekText"></small></div>
+        <div class="tech-card stack-card"><div class="card-head"><h2>Focus garden</h2><span id="xp"></span></div>
+        <div id="garden"></div><div id="awards"></div><small id="challenge"></small></div>
+        <div class="tech-card stack-card"><h2>Daily targets</h2>
+        <div class="strip"><select id="goalSubject" aria-label="Subject"></select><input id="goal" type="number" min="1" max="1440" value="60" aria-label="Daily minutes"><button id="setGoal">Set minutes</button></div><div id="distribution"></div></div>
+        <div class="tech-card stack-card"><h2>Patterns</h2><div id="heat"></div><small>Last 84 days, oldest first. Hover a day for details.</small><div id="patterns"></div><div id="interruptions"></div></div>
+      </div>
+      <div class="tech-card activity"><h2>Recent sessions</h2><div id="history"></div></div>
+    </section>
+    <section class="view tool" id="view-mix"><h1>Soundscapes</h1><details class="extra"><summary>Local music &amp; Spotify</summary><div class="pair"><div class="stack-card">
+<button id="localSong">Choose local audio</button><input id="songFile" type="file" hidden accept="audio/*"><audio id="song" controls loop></audio>
+<label class="check"><input id="fade" type="checkbox">Fade local audio and mix at session end</label>
+</div><div class="stack-card"><label>Spotify album, playlist or track<input id="spotifyLink" placeholder="https://open.spotify.com/..."></label><button id="goSpotify">Open Spotify</button><small><button data-native="previous">Previous</button><button data-native="play">Play / pause</button><button data-native="next">Next</button> Controls require Spotify desktop. Plays separately. Remove Spotify from your active blocklist before use.</small></div></div></details>
+      <div class="tech-card strip mb-16"><button class="btn-primary" id="sound">Play mix</button><label for="master">Master</label><input type="range" id="master" value="25"><button id="resetMix">Reset</button></div>
+      <div class="bento-split" id="tracks"></div>
+    </section>
+    <section class="view tool" id="view-look"><h1>Appearance</h1><details class="extra"><summary>Living wallpapers &amp; rewards <span id="growth"></span></summary>
+<div class="pair"><div class="stack-card"><label>Environment<select id="world"><option value="">Use wallpaper above</option><option>Forest</option><option>Kyoto</option><option>Rainy cafe</option><option>Orbit</option><option>Bedroom</option><option>OLED</option><option>Alpine dusk</option></select></label>
+<div id="miniScene"></div><small id="rewards"></small><button id="desktopMode">Wallpaper mode</button><small>Fills the display behind your windows. Escape restores controls.</small>
+</div><div class="stack-card">
+<label class="check"><input id="adapt" type="checkbox">Match glass colour to wallpaper</label>
+<label class="check"><input id="cycle" type="checkbox">Day and night lighting</label>
+<label class="check"><input id="ripple" type="checkbox">Water ripples</label>
+<label class="check"><input id="rotate" type="checkbox">Rotate playlist after each session</label>
+<button id="addPlaylist">Choose wallpaper playlist</button><input type="file" hidden multiple id="playlist" accept=".jpg,.jpeg,.webp,.mp4,.webm,.png,.gif"><small id="playlistSize"></small>
+<label>Immersive clock size<input id="clockSize" type="range" min="30" max="105" value="100"></label><button id="centerClock">Centre timer</button><small>Drag the clock during focus. Click to return.</small>
+</div></div></details>
+      <div class="tech-card mb-16 wallpaper">
+        <div><h2>App wallpaper</h2><small id="wallName">Animated sunset</small><small>MP4, WebM, GIF, WebP, JPG or PNG from your computer</small></div>
+        <input id="mediaFile" type="file" hidden accept=".mp4,.webm,.gif,.webp,.jpg,.jpeg,.png">
+        <button id="motion" aria-label="Pause animation"></button>
+        <button class="btn-primary" id="chooseMedia">Choose file</button>
+        <button id="resetMedia">Restore default</button>
+          <div class="landscapes">
+            <button data-scene="lake" aria-label="Lake Como"><span>Como</span></button>
+            <button data-scene="sunset" aria-label="Sunset"><span>Sunset</span></button>
+            <button data-scene="local" aria-label="My wallpaper"><span>My file</span></button>
+          </div>
+      </div>
+      <div class="tech-card mb-16 dim"><label for="shade">Wallpaper dimming</label><input type="range" id="shade" min="0" max="80" value="10"><output id="shadeValue"></output></div>
+      <div class="tech-card stack-card">
+        <div class="pair"><label>Clock style<select id="font"><option>Modern</option><option>Digital</option><option>Serif</option><option>Light</option></select></label>
+        <label>Atmosphere<select id="weather"><option>Fireflies</option><option>Rain</option><option>Snow</option><option>Clouds</option><option>Off</option></select></label></div>
+        <div class="pair">
+          <label class="check"><input type="checkbox" id="cinema">Dim during focus</label>
+          <label class="check"><input type="checkbox" id="glow">Breathing timer glow</label>
+          <label class="check"><input type="checkbox" id="companion">Show garden companion</label>
+          <label class="check"><input type="checkbox" id="eco">Low power mode</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-firefox"><h1>Settings</h1><details class="extra"><summary>Windows, shortcuts &amp; portable settings</summary><div class="pair">
+<div class="stack-card"><label class="check"><input id="startup" type="checkbox">Launch at Windows sign-in</label>
+<label class="check"><input id="keys" type="checkbox">Global Ctrl + Alt + K / N for commands / thoughts</label>
+<label class="check"><input id="quiet" type="checkbox">Silence StudyGuard tray and phone alerts during focus</label>
+<button data-native="quiet">Windows notification settings</button><small>Turn on Do not disturb there. Alarm volume stays independent.</small>
+</div><div class="stack-card"><button data-native="monitor">Move to next display</button><button id="commands">Commands (Ctrl + K)</button>
+<button id="exportSettings">Export preferences</button><button id="importSettings">Import preferences</button><input hidden type="file" id="prefFile" accept=".json">
+<small>Includes appearance, mix, targets and timer preferences. Excludes media, history, private paths, restrictions and startup.</small>
+</div></div></details>
+      <div class="tech-card mb-16 stack-card"><div class="card-head"><h2>StudyGuard Lite</h2><button data-native="lite">Switch to Lite</button></div><small>Opens the lightweight timer and saves Lite as your default. Blocking and schedules are off in Lite.</small></div>
+      <div class="tech-card mb-16"><h2>Background sessions</h2><p>Closing the window moves StudyGuard to the tray. Click the mini timer to return. Right-click the tray icon to end a session or quit.</p></div>
+      <div class="tech-card mb-16 dim">
+        <label for="alarmVolume">Alarm volume</label>
+        <input type="range" id="alarmVolume" min="0" max="100" value="100" />
+        <output for="alarmVolume" id="alarmVolumeValue">100%</output>
+        <button id="previewAlarm">Preview</button>
+      </div>
+      <div class="bento-split mb-16">
+        <div class="tech-card stack-card">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow">Firefox / Chrome / Edge</span>
+              <h2>Allowed Websites</h2>
+            </div>
+          </div>
+          <div class="inline-add">
+            <input type="text" id="allowedWebInput" placeholder="e.g. khanacademy.org" />
+            <button class="btn-primary sm" id="addWebBtn">Allow</button>
+          </div>
+          <div class="item-list" id="allowedWebList"></div>
+        </div>
+
+        <div class="tech-card stack-card">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow">YOUTUBE FILTER</span>
+              <h2>Allowed Channels</h2>
+            </div>
+          </div>
+          <div class="inline-add">
+            <input type="text" id="allowedYtInput" placeholder="e.g. @3blue1brown or channel name" />
+            <button class="btn-primary sm" id="addYtBtn">Allow</button>
+          </div>
+          <div class="item-list" id="allowedYtList"></div>
+        </div>
+      </div>
+
+      <div class="tech-card settings-card">
+        <div class="settings-grid">
+          <div>
+            <label>ntfy.sh Phone Ring Topic (Optional)</label>
+            <input type="text" id="ntfyTopicInput" placeholder="e.g. studyguard-myphone-991" />
+          </div>
+        </div>
+        <div class="settings-actions">
+          <button class="btn-primary sm" id="saveKeysBtn">Save settings</button>
+          <button class="btn-ghost sm" hidden id="registerFirefoxBtn">Register legacy Firefox host</button>
+          <span class="hint-text">Firefox: about:debugging / This Firefox / Load Temporary Add-on / StudyGuard/extension/manifest.json. Chrome or Edge: Extensions / Developer mode / Load unpacked / StudyGuard/chromium.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+  </div>
+  <dialog id="palette"><form method="dialog" class="stack-card"><h2 id="question"></h2><input id="answer" maxlength="250" autocomplete="off"><div id="suggestions"></div><div class="strip"><button value="ok" class="btn-primary" id="submitAnswer">Save</button><button value="cancel">Cancel</button></div></form></dialog>
+  <div id="immersive" hidden>
+    <button id="focusClock" aria-label="Return to controls without ending focus"></button>
+    <div id="immersivePark">
+      <button type="button" id="immParkToggle" class="imm-chip">Park distraction · Ctrl + N</button>
+      <form id="immParkForm" class="focus-bar" hidden>
+        <input id="immParkInput" maxlength="250" autocomplete="off" placeholder="Park a distraction and press Enter..." aria-label="Park a distraction">
+        <button type="submit" class="sm">Park</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ALARM OVERLAY -->
+  <div class="alarm-overlay hidden" id="alarmOverlay">
+    <div class="alarm-modal">
+      <span class="eyebrow danger-text">Focus reminder</span>
+      <h2>Get Back to Studying</h2>
+      <p id="alarmReasonText">Blocked app or website opened during active focus session.</p>
+      <div class="dim">
+        <label for="ringVolume">Alarm volume</label>
+        <input type="range" id="ringVolume" min="0" max="100" value="100" />
+        <output for="ringVolume" id="ringVolumeValue">100%</output>
+        
+      </div>
+      <button class="btn-primary danger-btn" id="silenceAlarmBtn">
+        <span>Silence Alarm &amp; Resume</span>
+        <span class="btn-icon">✓</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="catalog.js"></script><script src="app.js"></script>
+  <script src="wallpaper.js"></script>
+  <script src="studio.js"></script>
+  <script src="ambience.js"></script>
+  <script src="plus.js"></script><script src="world.js"></script><script src="lens.js"></script>
+</body>
+</html>

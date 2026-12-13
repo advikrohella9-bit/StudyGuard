@@ -1,0 +1,31 @@
+# Python virtual environments & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PyInstaller & .NET build outputs / executables
+build/
+dist/
+host_bin/
+webview_host/bin/
+webview_host/obj/
+*.exe
+*.dll
+*.pdb
+
+# Local user data, logs & secrets
+.env
+.env.*
+*.log
+state.json
+*.backup.json
+*.tmp
+
+# IDE / OS artifacts
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

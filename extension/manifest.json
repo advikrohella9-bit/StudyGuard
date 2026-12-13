@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "StudyGuard Blocker",
+  "version": "2.0.0",
+  "description": "Blocks distracting websites and non-allowlisted YouTube channels during active StudyGuard sessions.",
+  "permissions": [
+    "tabs",
+    "alarms"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*"
+      ],
+      "js": [
+        "content_youtube.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "studyguard@local",
+      "strict_min_version": "109.0"
+    }
+  }
+}

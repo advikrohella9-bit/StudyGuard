@@ -1,0 +1,56 @@
+.tool{margin-left:90px;padding-top:1px}
+.tool .bento-split{align-items:start}
+.tool .stack-card{display:flex;flex-direction:column;gap:17px;min-width:0}
+.strip,.pair,.check{display:flex;align-items:center;gap:12px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.strip :is(select,input){flex:1}
+.tool label{font-size:13px;font-weight:600}
+.tool label :is(input,select):not([type=checkbox]),#profile{display:block;margin-top:7px;background-color:#10193362;min-width:0;font-size:14px}
+input[type=checkbox]{width:17px;height:17px;accent-color:#e0f9d4;box-shadow:none}
+input[type=range]{cursor:pointer;accent-color:white;padding:0;box-shadow:none}
+option{background:#233043;color:white}
+.tool .tech-card{background:linear-gradient(158deg,#202f4ae0,#121b30ec)}
+.tool .list-row{font-size:14px;overflow-wrap:anywhere}
+.tool .list-row b{font-weight:600;white-space:nowrap}
+.tool h2{font-size:22px}
+#ringSub{padding:7px 14px;background:transparent;box-shadow:none}
+#ringSub:enabled:after{content:"⌄";font-size:15px}
+#ringSub:hover:enabled{background:#ffffff20}
+#focusClock{position:relative}
+#focusClock:after{content:attr(data-phase);font:500 18px "Segoe UI";position:absolute;top:100%;left:0;right:0;letter-spacing:1px}
+#countdownText,#focusClock{font-family:var(--clock);font-weight:var(--weight)}
+body[data-font=Digital] #focusClock{font-size:min(17vw,28vh)}
+#extend{border-radius:26px}
+#today{font-size:clamp(46px,6vw,82px);letter-spacing:-.065em;line-height:1}
+#week{display:flex;align-items:flex-end;justify-content:space-between}
+#week div{width:12%;text-align:center;font-size:12px}
+#week i{display:block;border-radius:10px 10px 4px 4px;background:linear-gradient(#ffefd4,#ffaf80b3);margin-bottom:6px;animation:grow .7s;transform-origin:bottom}
+#heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:4px}
+#heat span{display:block;background:#c8ffd7;border-radius:5px;aspect-ratio:1}
+#heat span:hover{outline:1px solid white}
+#garden{border-radius:22px;background:radial-gradient(ellipse at 50% 95%,#ffc59255,transparent 80%)}
+#garden svg{animation:grow .7s;transform-origin:bottom}
+#distribution progress{width:100%;height:7px;accent-color:#ffc8a4}
+#goal{max-width:84px}
+#master{max-width:440px}
+.track>svg{width:31px;height:31px;color:#ffe5c9;margin-bottom:15px}
+.track .strip{margin-top:24px}
+.track output{width:40px;text-align:right;font-variant-numeric:tabular-nums}
+.playing .track>svg{color:#fff3dc}
+#friend{position:absolute;bottom:100%}
+.glowing #countdownText,.glowing #focusClock{text-shadow:0 0 24px #ffe9bb55,0 3px 20px #0b1a332e}
+#scene:after{transition:background-color 1.5s}
+.cinema.working #scene:after{background-color:rgba(4,10,22,calc(var(--shade) + .24))}
+body[data-weather=Off] #fireflies{display:none}
+body[data-weather=Rain] #fireflies i{width:1px;height:38px;border-radius:0;background:linear-gradient(transparent,#eefaff85)}
+body[data-weather=Snow] #fireflies i{width:4px;height:4px;background:#ffffffcc}
+body[data-weather=Clouds] #fireflies i{width:35vw;height:12vh;background:radial-gradient(ellipse closest-side,#fffbf824,#fffbf80a 56%,transparent)}
+body[data-weather=Clouds] #fireflies i:nth-child(n+8){display:none}
+.eco *{animation:none!important;transition:none!important}
+.eco .tech-card,.eco .dock,.eco .presets,.eco .extra{background:#172237eb}
+.eco #fireflies{display:none}
+@keyframes grow{from{transform:scaleY(.04)}}
+@media(max-width:1020px){.tool .bento-split{grid-template-columns:1fr}.tool{margin-left:80px}.strip{flex-wrap:wrap}.tool .strip input{min-width:80px}}
+@media(max-height:650px){nav.dock{gap:4px;padding:5px}.dock .nav-pill{width:41px;height:41px}#friend{bottom:93%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

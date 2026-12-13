@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>StudyGuard — Blocked</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: #1e293b;
+      border: 2px solid #ef4444;
+      border-radius: 16px;
+      padding: 36px 42px;
+      max-width: 560px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    h1 { color: #f87171; margin-top: 0; font-size: 28px; }
+    p { color: #cbd5e1; line-height: 1.6; }
+    .meta {
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 18px;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      color: #94a3b8;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Focus Mode Active — Blocked</h1>
+    <p id="reason">This page is blocked while your StudyGuard timer is running.</p>
+    <p>Close this tab and get back to your syllabus! StudyGuard has logged this distraction.</p>
+    <div class="meta" id="target"></div>
+  </div>
+  <script src="blocked.js"></script>
+</body>
+</html>

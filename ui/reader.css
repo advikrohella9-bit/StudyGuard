@@ -1,0 +1,62 @@
+#studyLayout.builtIn{grid-template-columns:minmax(264px,31%) minmax(0,1fr);align-items:start}
+#library{position:sticky;top:16px;padding:19px}
+#library h2{font-size:18px}
+#library .card-head{flex-wrap:wrap;gap:4px}
+#library .card-head button{font-size:12px;padding:4px 0}
+#chapters{max-height:calc(100vh - 353px)}
+#chapters button{padding:10px;font-size:14px}
+#chapters input{flex:none}
+#reading{min-width:0}
+#lesson{padding:0;--ink:#ffb585}
+#cover{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;min-height:150px;padding:24px 32px;overflow:hidden;background:radial-gradient(ellipse at 91% 95%,color-mix(in srgb,var(--ink) 25%,transparent),transparent 60%),linear-gradient(125deg,#2c2636,#211d2d)}
+#cover:after{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(#ffffff14 1px,transparent 1px) 0 0/17px 17px;mask-image:linear-gradient(90deg,transparent,#000)}
+#lessonTitle{max-width:69%;font:normal clamp(30px,3.6vw,48px)/1.08 Georgia,serif;letter-spacing:-1.3px;margin-top:10px;text-wrap:balance}
+#level,#drawing,#segments button[aria-current=true],#lesson aside small,#lesson .reveal{color:var(--ink)}
+#drawing{position:absolute;right:2%;top:-3%;width:34%;height:106%;z-index:-1}
+.drift{animation:floatArt 12s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--ink) 40%,transparent))}
+.drift path,.drift ellipse{stroke-width:1.15;stroke-dasharray:620;animation:traceArt 2s cubic-bezier(.3,.5,.25,1) both}
+.drift circle{animation:pulseArt 2.6s ease-in-out infinite alternate}
+#pauseArt{padding:6px;position:absolute;right:12px;bottom:12px;border-radius:50%;background:#211d2daa}
+#pauseArt svg{width:15px;height:15px}
+#pages{padding:18px 28px 22px}
+#segments,#turn{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#segments button{font-size:13px;white-space:normal;text-align:left;padding:7px 10px;border-radius:9px;color:#c4bdce;line-height:1.3}
+#segments button[aria-current=true]{border-color:color-mix(in srgb,var(--ink) 40%,transparent);background:color-mix(in srgb,var(--ink) 9%,transparent)}
+#page{padding:20px 0 22px;line-height:1.66;font-size:16px;color:#e6e1eb}
+#page h3{margin:0 0 8px;color:#fff;font-size:21px;letter-spacing:-.4px}
+#page aside{color:#e2dce8;font-size:15px;margin-top:17px;border-left:2px solid var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent);border-radius:0 12px 12px 0;padding:12px 18px}
+#page aside small{text-transform:uppercase;font-weight:600;letter-spacing:1.5px;font-size:11px;margin-bottom:4px}
+#page>* ,#page li{animation:lessonIn .35s ease-out both}
+#page p{animation-delay:.06s}
+#page aside{animation-delay:.13s}
+#page ol{padding-left:24px;margin-bottom:0}
+#page li{padding:5px 0 5px 6px}
+#page li::marker{color:var(--ink);font-weight:bold}
+.reveal{margin-top:20px}
+#turn{border-top:1px solid var(--line);padding-top:16px}
+#turn button{padding:9px 13px}
+#back:disabled{opacity:.4}
+#deep{margin-left:auto;border:0;background:transparent}
+#forward{background:var(--ink)}
+#forward:hover{filter:brightness(1.1)}
+#coach{padding:18px 24px}
+.builtIn #coach{margin-top:16px}
+#coach summary{cursor:pointer;font-weight:600}
+#coach .stack-card{display:flex;flex-direction:column;margin-top:18px}
+#coach .card-head{display:none}
+#lesson.quiet *{animation:none!important}
+@keyframes lessonIn{from{opacity:0;transform:translateY(8px)}}
+@keyframes floatArt{from{transform:rotate(-7deg) scale(.94)}to{transform:rotate(10deg) scale(1.04)}}
+@keyframes traceArt{from{stroke-dashoffset:620}to{stroke-dashoffset:0}}
+@keyframes pulseArt{from{opacity:.42}to{opacity:1}}
+@media(max-width:800px){#studyLayout.builtIn{grid-template-columns:1fr}#library{position:static}#chapters{max-height:150px}#pages{padding:16px}#turn button{font-size:13px;padding:8px}#cover{padding:20px}}
+@media(prefers-reduced-motion:reduce){#lesson *{animation:none!important}#pauseArt{display:none}}
+
+#segments button{font-size:12px;padding:7px 9px}#segments{gap:5px}#page p{max-width:68ch}#lessonTitle{overflow-wrap:anywhere}
+
+.explore{display:grid;gap:6px;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:#16151d;margin-top:15px}
+.explore label{font-size:14px;color:var(--ink);font-weight:600}
+.explore svg{width:100%;height:125px;color:var(--ink);fill:none;stroke:currentColor;stroke-width:1.6}
+.explore input{padding:0;margin:4px 0;accent-color:var(--ink);cursor:pointer}
+.explore output{font-size:14px;color:#cec8d7}
+@media(max-height:760px){#view-tutor .mb-16{margin-bottom:12px}#cover{min-height:124px;padding:20px 26px}#pages{padding:14px 22px 17px}#page{padding:14px 0 18px}#turn{padding-top:12px}}
